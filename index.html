@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#2257d6" /><meta name="description" content="내 구독의 모든 것, 모아. 흩어진 구독과 다가오는 결제를 한눈에 관리하세요." />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" /><link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700;750&family=Noto+Sans+KR:wght@400;450;500;600;650;700;750&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" /><title>모아 — 내 구독의 모든 것</title>
+  <link rel="stylesheet" href="./table-overrides.css?v=39" />
+</head>
+<body>
+  <a href="#view" class="skip-link">본문으로 건너뛰기</a>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M7 2h10M7 10h10M7 15h6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 4h2m4 0h2m-8 3h2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4m0 16h16M9 16v-5m5 5V7m5 9V4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M3 10h18M5 6V5a2 2 0 0 1 2-2h11m-2 12h2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16-.5 4.5L8 20l11-11-4-4L4 16Zm9-9 4 4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-7 3-2 2a4 4 0 0 0 6 6l3-3m-3-9 2-2a4 4 0 0 1 6 6l-3 3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 6 8 7 8-7"/></symbol>
+  </svg>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="주 메뉴">
+      <a class="brand" href="#dashboard" aria-label="모아 홈"><svg class="brand-logo brand-logo-web" aria-hidden="true" focusable="false" width="95" height="28" viewBox="0 0 95 28"><g transform="translate(0 3.67) scale(0.63)"><rect x="0" y="8" width="30" height="22" rx="6" fill="#a5c8ff"/><rect x="10" y="0" width="30" height="22" rx="6" fill="#2257d6"/><rect x="16" y="6.5" width="11" height="3.6" rx="1.8" fill="#fff"/></g><text x="32.88" y="19.28" font-family="'DM Sans',sans-serif" font-weight="700" font-size="24" letter-spacing="-0.48" fill="#1d2939">moa<tspan fill="#2257d6">.</tspan></text></svg><svg class="brand-logo brand-logo-app" aria-hidden="true" focusable="false" width="96" height="29" viewBox="0 0 96 29"><g transform="translate(0 1) scale(0.55)"><rect width="48" height="48" rx="12" fill="#2257d6"/><rect x="9" y="19" width="22" height="16" rx="4.5" fill="#a5c8ff"/><rect x="16" y="13" width="23" height="16" rx="4.5" fill="#fff"/><rect x="20.5" y="17.5" width="8.5" height="2.8" rx="1.4" fill="#2257d6"/></g><text x="33.66" y="20.28" font-family="'DM Sans',sans-serif" font-weight="700" font-size="24" letter-spacing="-0.48" fill="#1d2939">moa<tspan fill="#2257d6">.</tspan></text></svg></a>
+      <div class="workspace-label"><span class="workspace-icon">M</span><div>나의 구독 공간<small>개인 공간</small></div></div>
+      <span class="side-label">내 구독 관리</span>
+      <nav class="nav-list" aria-label="페이지">
+        <a class="nav-item" href="#dashboard" data-view="dashboard"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>대시보드</span></a>
+        <a class="nav-item" href="#subscriptions" data-view="subscriptions"><svg aria-hidden="true"><use href="#i-layers"/></svg><span>내 구독</span><span id="navCount" class="nav-count"></span></a>
+        <a class="nav-item" href="#calendar" data-view="calendar"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span>결제 캘린더</span></a>
+        <a class="nav-item" href="#insights" data-view="insights"><svg aria-hidden="true"><use href="#i-chart"/></svg><span>지출 분석</span></a>
+        <a class="nav-item connection-nav" href="#connections" data-view="connections"><svg aria-hidden="true"><use href="#i-download"/></svg><span>구독 불러오기</span><span class="new-dot"></span></a>
+      </nav>
+      <div class="sidebar-bottom"><button class="sidebar-setting" data-action="settings"><svg aria-hidden="true"><use href="#i-settings"/></svg> 데이터 및 설정</button><div class="sidebar-footer">구독 기록은 이 브라우저에 저장돼요.<span>© 2026 moa</span></div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumb"><a class="topbar-logo" href="#dashboard" aria-label="모아 홈"><svg class="topbar-logo-mark" aria-hidden="true" focusable="false" width="96" height="29" viewBox="0 0 96 29"><g transform="translate(0 1) scale(0.55)"><rect width="48" height="48" rx="12" fill="#2257d6"/><rect x="9" y="19" width="22" height="16" rx="4.5" fill="#a5c8ff"/><rect x="16" y="13" width="23" height="16" rx="4.5" fill="#fff"/><rect x="20.5" y="17.5" width="8.5" height="2.8" rx="1.4" fill="#2257d6"/></g><text x="33.66" y="20.28" font-family="'DM Sans',sans-serif" font-weight="700" font-size="24" letter-spacing="-0.48" fill="#1d2939">moa<tspan fill="#2257d6">.</tspan></text></svg></a><span>나의 공간</span><svg aria-hidden="true"><use href="#i-chevron-right"/></svg><strong id="breadcrumbTitle">대시보드</strong></div><div class="topbar-right"><button id="modeButton" class="mode-badge" data-action="switch-mode"></button><button class="icon-button mobile-settings" data-action="settings" aria-label="데이터 및 설정"><svg aria-hidden="true"><use href="#i-settings"/></svg></button><button class="profile-avatar" data-action="view-connections" aria-label="구독 불러오기와 계정 관리">M</button></div></header>
+      <div id="view" class="view" tabindex="-1"></div><footer class="main-footer"><span>moa · 구독 비용과 결제 기록</span><button data-action="privacy">개인정보 안내</button></footer>
+    </main>
+  </div>
+  <dialog id="subscriptionDialog" class="dialog" aria-labelledby="dialogTitle"><form id="subscriptionForm" novalidate>
+    <div class="dialog-top"><div><span class="eyebrow">구독 정보</span><h2 id="dialogTitle">구독 추가</h2></div><button class="icon-button" type="button" data-close aria-label="닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div><p class="dialog-intro">나에게 필요한 구독, 빠짐없이 기록해요.</p><div id="servicePresets" class="service-presets" aria-label="자주 쓰는 서비스"></div>
+    <div class="form-grid">
+      <label class="form-field full"><span>서비스 이름 <em>*</em></span><input name="name" required maxlength="40" placeholder="예: 넷플릭스" autocomplete="off" /></label>
+      <label class="form-field"><span>요금제</span><input name="plan" maxlength="40" placeholder="예: 스탠다드" /></label>
+      <label class="form-field"><span>카테고리</span><select name="category"><option>엔터테인먼트</option><option>음악</option><option>쇼핑</option><option>음식</option><option>생산성</option><option>기타</option></select></label>
+      <label class="form-field"><span>결제 금액 (원) <em>*</em></span><input name="amount" type="number" min="1" max="999999999" step="1" required placeholder="0" inputmode="numeric" /></label>
+      <label class="form-field"><span>결제 주기</span><select name="cycle"><option value="monthly">매월</option><option value="yearly">매년</option></select></label>
+      <label class="form-field full"><span>다음 결제일 <em>*</em></span><input name="nextDate" type="date" min="2000-01-01" max="2200-12-31" required /></label>
+      <p class="form-divider full">선택 항목 · 1인 부담과 무료 체험 종료일을 확인해요</p>
+      <label class="form-field"><span>함께 쓰는 인원</span><input name="shared" type="number" min="1" max="20" step="1" placeholder="1명" inputmode="numeric" /></label>
+      <label class="form-field"><span>무료 체험 종료일</span><input name="trialEnd" type="date" min="2000-01-01" max="2200-12-31" /></label>
+    </div><p class="form-note">실제 청구 금액과 결제일은 서비스에서 확인해 주세요.</p><p id="formError" class="form-error" role="alert"></p>
+    <div class="dialog-actions"><button id="deleteSubscription" class="text-danger" type="button" hidden>구독 삭제</button><div class="dialog-actions-right"><button class="button button-ghost" type="button" data-close>취소</button><button class="button button-primary" type="submit">저장하기</button></div></div>
+  </form></dialog>
+  <dialog id="utilityDialog" class="dialog utility-dialog" aria-labelledby="utilityTitle"><div id="utilityContent"></div></dialog>
+  <input id="backupInput" type="file" accept=".json,application/json" hidden /><div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./logic.js?v=20261108m"></script>
+<script src="./app.js?v=20261108t"></script>
+</body>
+</html>
