@@ -11,7 +11,7 @@ const brands = {
   웨이브: ['W', '#ededfa', '#5550a4'], Notion: ['N', '#f1f1ef', '#242823'], 멜론: ['M', '#e8f6ef', '#16a06a'], ChatGPT: ['✳', '#e7f0ea', '#205848'],
   'Apple iCloud+': ['iC', '#e6f1fc', '#377bbb'], Adobe: ['A', '#fbe9e7', '#db453e'], 티빙: ['T', '#fcebea', '#e64148'],
 };
-// 서비스별 해지 안내(2026-11-08 확인). 메뉴 이름은 서비스가 바꿀 수 있어요.
+// 서비스별 해지 안내(2026-12-08 재확인). url은 공식 해지·구독 관리 화면, home은 해지 화면 주소가 공개되지 않아 공식 사이트와 메뉴 경로를 함께 안내해요.
 const cancelGuides = [
   { keys: ['넷플릭스', 'netflix'], url: 'https://www.netflix.com/account', steps: '계정 → 멤버십 → 멤버십 해지', help: 'https://help.netflix.com/ko/node/407' },
   { keys: ['유튜브', 'youtube'], url: 'https://www.youtube.com/paid_memberships', steps: '멤버십 관리 → 비활성화 → 취소 사유 선택 → 예, 취소합니다', help: 'https://support.google.com/youtube/answer/6308278?hl=ko' },
@@ -20,10 +20,10 @@ const cancelGuides = [
   { keys: ['chatgpt', '챗gpt', '챗지피티'], url: 'https://chatgpt.com/', steps: '프로필 → 설정 → 결제 → 플랜 취소(다음 결제 24시간 전까지)', help: 'https://help.openai.com/en/articles/7232927' },
   { keys: ['icloud', '아이클라우드', 'apple'], url: 'https://apps.apple.com/account/subscriptions', steps: 'iPhone: 설정 → 내 이름 → 구독(또는 iCloud → 저장 공간 관리 → 요금제 변경 → 무료 5GB)', help: 'https://support.apple.com/121290' },
   { keys: ['adobe', '어도비'], url: 'https://account.adobe.com/plans', steps: '플랜 관리 → 플랜 취소(14일 이후 해지는 위약금이 있을 수 있어요)', help: 'https://helpx.adobe.com/manage-account/using/cancel-subscription.html' },
-  { keys: ['쿠팡', 'coupang', '와우'], home: 'https://www.coupang.com/', steps: '쿠팡 앱 → 메뉴(≡) → 와우 멤버십 관리 → 해지(PC는 마이쿠팡 → 와우 멤버십 관리)', app: true },
+  { keys: ['쿠팡', 'coupang', '와우'], home: 'https://www.coupang.com/', steps: '마이쿠팡 → 설정 → 와우 멤버십 → 해지하기 → 해지 신청 완료하기', app: true },
   { keys: ['배민', '배달의민족', 'baemin'], steps: '배달의민족 앱 → 마이배민 → 배민클럽 → 아래 해지하기 → 사유 선택 → 배민클럽 해지하기', app: true },
   { keys: ['티빙', 'tving'], home: 'https://www.tving.com/', steps: '로그인 → MY → 이용권/캐시 내역 → 변경/해지 → 정기결제 해지', app: true },
-  { keys: ['멜론', 'melon'], home: 'https://www.melon.com/', steps: '내정보 → 이용권/쿠폰/캐시 → 변경/해지 (고객센터 1566-7727)', app: true },
+  { keys: ['멜론', 'melon'], home: 'https://www.melon.com/', steps: '내정보 → 이용권/쿠폰/캐시 → 멜론이용권 → 이용권 해지 신청', app: true },
   { keys: ['웨이브', 'wavve'], home: 'https://www.wavve.com/', steps: '로그인 → 마이페이지 → 이용권 관리 → 해지', app: true },
 ];
 const storeLinks = { apple: 'https://apps.apple.com/account/subscriptions', google: 'https://play.google.com/store/account/subscriptions' };
@@ -32,11 +32,19 @@ const outLink = (href, label, className = 'text-link') => `<a class="${className
 function cancelSection(item) {
   const guide = cancelGuide(item);
   const steps = guide ? `<ol class="cancel-steps">${guide.steps.split(' → ').map(step => `<li>${esc(step)}</li>`).join('')}</ol>` : `<p class="cancel-unknown">${esc(item.name)}의 해지 페이지는 아직 몰라요. 서비스의 계정·구독 메뉴를 확인해 주세요.</p>`;
-  const note = guide?.app ? '<p class="cancel-note">웹 해지 주소가 없어 앱(또는 마이페이지) 메뉴 경로를 안내해요. 메뉴 이름은 바뀔 수 있어요.</p>' : '';
+  const note = guide?.app ? '<p class="cancel-note">해지 화면 주소가 따로 공개되지 않아, 공식 사이트(또는 앱)에서 위 순서로 해지해요. 메뉴 이름은 바뀔 수 있어요.</p>' : '';
   const main = guide?.url ? outLink(guide.url, `${esc(item.name)} 해지 페이지 열기`, 'button button-primary')
-    : guide?.home ? outLink(guide.home, `${esc(item.name)} 홈페이지 열기`, 'button button-white')
+    : guide?.home ? outLink(guide.home, `${esc(item.name)} 공식 사이트 열기`, 'button button-primary')
     : outLink(`https://www.google.com/search?q=${encodeURIComponent(`${item.name} 구독 해지 방법`)}`, '해지 방법 검색', 'button button-white');
   return `<section class="cancel-section"><h3>해지하러 가기</h3><div class="cancel-box">${steps}${note}</div><div class="cancel-actions">${main}${guide?.help ? outLink(guide.help, '공식 해지 안내') : ''}</div><div class="store-box"><span>앱스토어·구글 플레이로 결제했다면 스토어에서 해지해요.</span><div class="store-links">${outLink(storeLinks.apple, 'App Store 구독 관리')}${outLink(storeLinks.google, 'Google Play 구독 관리')}</div></div></section>`;
+}
+const usageLabel = { often: '자주 씀', sometimes: '가끔 씀', rarely: '거의 안 씀' };
+const cancelTarget = item => { const guide = cancelGuide(item); return guide?.url ? { href: guide.url, label: '해지 페이지 열기', direct: true, steps: guide.steps } : guide?.home ? { href: guide.home, label: '공식 사이트 열기', direct: false, steps: guide.steps } : { href: `https://www.google.com/search?q=${encodeURIComponent(`${item.name} 구독 해지 방법`)}`, label: '해지 방법 찾기', direct: false, steps: '' }; };
+function unusedPanel() {
+  const active = items.filter(item => item.status === 'active'); if (!active.length) return '';
+  const rare = active.filter(item => item.usage === 'rarely'), monthly = rare.reduce((sum, item) => sum + monthlyEquivalent(item), 0);
+  const rows = rare.map(item => { const target = cancelTarget(item); return `<div class="unused-row">${brand(item, 'small')}<div class="unused-info"><strong>${esc(item.name)}<span class="usage-tag">거의 안 씀</span></strong><span>월 ${money(monthlyEquivalent(item))} · ${target.direct ? '해지 화면으로 바로 이동' : esc(target.steps || '공식 사이트에서 해지')}</span></div><div class="unused-actions"><a class="button button-primary unused-cancel" href="${esc(target.href)}" target="_blank" rel="noopener noreferrer">${target.label} ${icon('arrow-up-right')}</a><button type="button" class="text-link" data-action="toggle" data-id="${esc(item.id)}">해지 완료 표시</button></div></div>`; }).join('');
+  return `<section class="panel unused-panel"><div class="panel-title"><div><h2>잘 안 쓰는 구독 <span class="count-label">${rare.length}</span></h2><p>${rare.length ? `해지하면 한 달 <strong>${money(monthly)}</strong>, 1년 <strong>${money(monthly * 12)}</strong>을 아낄 수 있어요.` : '구독 수정에서 사용 빈도를 ‘거의 안 씀’으로 고르면 여기에 모여요.'}</p></div></div>${rare.length ? `<div class="unused-list">${rows}</div><p class="unused-note">버튼을 누르면 각 서비스의 공식 해지 화면(또는 공식 사이트)이 새 탭으로 열려요. 해지를 마친 뒤 ‘해지 완료 표시’를 누르면 아낀 금액에 반영돼요.</p>` : ''}</section>`;
 }
 const names = { dashboard: '대시보드', subscriptions: '내 구독', calendar: '결제 캘린더', insights: '지출 분석', connections: '구독 불러오기' };
 const $ = selector => document.querySelector(selector);
@@ -63,7 +71,7 @@ function demoItems() {
     ['넷플릭스', '스탠다드', '엔터테인먼트', 13500, 2], ['유튜브 프리미엄', '개인 멤버십', '엔터테인먼트', 14900, 4],
     ['티빙', '스탠다드', '엔터테인먼트', 11990, 7], ['쿠팡 와우', '와우 멤버십', '쇼핑', 7890, 10],
     ['멜론', '스트리밍', '음악', 12000, 15], ['배민클럽', '멤버십', '음식', 3990, 20],
-  ].map(([name, plan, category, amount, offset], index) => ({ id: `demo-${index}`, name, plan, category, amount, cycle: 'monthly', nextDate: offsetDate(offset), status: 'active', ...[{ shared: 2, priceHistory: [{ amount: 12000, cycle: 'monthly', date: offsetDate(-40) }] }, {}, { trialEnd: offsetDate(7) }, {}, {}, {}][index] }));
+  ].map(([name, plan, category, amount, offset], index) => ({ id: `demo-${index}`, name, plan, category, amount, cycle: 'monthly', nextDate: offsetDate(offset), status: 'active', ...[{ shared: 2, usage: 'often', priceHistory: [{ amount: 12000, cycle: 'monthly', date: offsetDate(-40) }] }, { usage: 'rarely' }, { trialEnd: offsetDate(7), usage: 'sometimes' }, { usage: 'sometimes' }, { usage: 'rarely' }, { usage: 'sometimes' }][index] }));
 }
 let storedItems = [], storageError = '', demo = true, budget = 100000;
 try {
@@ -126,7 +134,7 @@ function dashboard() {
     ${demo ? `<div class="demo-banner"><span><span class="status-dot"></span> 예시 구독 6개를 보고 있어요.</span><button data-action="switch-mode">내 구독으로 시작 ${icon('arrow-right')}</button></div>` : ''}
     <div class="summary-grid dashboard-summary"><section class="spend-card"><div class="spend-top"><span>한 달에 쓰는 구독료</span><span class="light-pill">월 환산</span></div><div class="spend-number">${num(summary.monthlyTotal)}<small>원</small></div><p>지금 구독을 유지하면 1년 <strong>${money(summary.yearlyTotal)}</strong></p><div class="budget-line"><span>월 예산 ${money(budget)}</span><button data-action="budget">${icon('edit')} 예산 변경</button></div><div class="budget-track"><span style="width:${Math.min(100, percentage)}%" class="${percentage > 100 ? 'over-budget' : ''}"></span></div><div class="budget-caption"><span>${percentage > 100 ? `${money(summary.monthlyTotal - budget)} 초과` : `${money(budget - summary.monthlyTotal)} 남음`}</span><strong>${percentage}%</strong></div></section>
     <section class="upcoming-summary"><div class="section-label">앞으로 7일</div><div class="upcoming-total">${money(weekTotal)}</div><p>${soon.length ? `${soon.length}건의 결제가 예정돼 있어요.` : '예정된 결제가 없어요.'}</p><div class="mini-week">${Array.from({ length: 7 }, (_, index) => { const date = fromKey(offsetDate(index)), count = soon.filter(payment => dateKey(payment.date) === dateKey(date)).length; return `<div class="${index === 0 ? 'today' : ''} ${count ? 'payment-day' : ''}" aria-label="${dayLabel(date)}, 결제 ${count}건"><span>${['일', '월', '화', '수', '목', '금', '토'][date.getDay()]}</span><b>${date.getDate()}</b><i class="${count ? 'has-due' : ''}"></i></div>`; }).join('')}</div><a class="text-link" href="#calendar">날짜별 결제 보기 ${icon('arrow-right')}</a></section></div>
-    <div class="dashboard-grid"><div class="dashboard-main"><section class="panel subscription-overview"><div class="panel-title"><div><h2>결제 예정</h2><p>다음 결제일이 빠른 순서 · 최대 5개</p></div><a class="text-link" href="#subscriptions">전체 ${summary.activeCount}개 보기 ${icon('chevron-right')}</a></div><div class="table-head"><span>서비스</span><span>다음 결제일</span><span>구독료</span><span></span></div><div class="service-list">${list.length ? list.slice(0, 5).map(({ item }) => row(item)).join('') : empty()}</div></section></div>
+    <div class="dashboard-grid"><div class="dashboard-main">${unusedPanel()}<section class="panel subscription-overview"><div class="panel-title"><div><h2>결제 예정</h2><p>다음 결제일이 빠른 순서 · 최대 5개</p></div><a class="text-link" href="#subscriptions">전체 ${summary.activeCount}개 보기 ${icon('chevron-right')}</a></div><div class="table-head"><span>서비스</span><span>다음 결제일</span><span>구독료</span><span></span></div><div class="service-list">${list.length ? list.slice(0, 5).map(({ item }) => row(item)).join('') : empty()}</div></section></div>
     <aside class="dashboard-rail"><section class="panel todo-panel"><div class="panel-title"><div><h2>확인할 일</h2><p>${todo.length ? `${todo.length}건 · 체험 종료, 요금 인상, 예산 초과` : '지금은 확인할 일이 없어요.'}</p></div></div><div class="alert-list">${todo.slice(0, 4).map(alertRow).join('') || `<p class="todo-empty">${icon('check')} 무료 체험 종료, 요금 인상, 예산 초과가 생기면 여기서 알려 드려요.</p>`}</div></section><section class="mix-panel spending-breakdown"><div class="panel-title"><div><h2>어디에 쓰고 있나요?</h2><p>${largest ? `${esc(largest.name)} ${Math.round(largest.amount / summary.monthlyTotal * 100)}% · 월 ${money(largest.amount)}` : '구독을 등록하면 지출 비중이 보여요.'}</p></div></div>${categoryBar()}<a class="text-link" href="#insights">지출 분석 ${icon('arrow-right')}</a></section><div class="import-prompt"><span>빠뜨린 구독이 있나요?</span><a class="text-link" href="#connections">영수증에서 불러오기 ${icon('arrow-up-right')}</a></div></aside></div>`;
 }
 function filtered() {
@@ -210,7 +218,7 @@ function alertRow(alert) {
 function detail(item) {
   if (!item) return;
   const active = item.status === 'active', next = nextOccurrence(item).date, monthly = monthlyEquivalent(item), left = trialLeft(item);
-  const meta = [item.plan, item.category, item.cycle === 'yearly' ? '매년 결제' : '매달 결제', active ? '' : '해지 표시됨'].filter(Boolean).join(' · ');
+  const meta = [item.plan, item.category, item.cycle === 'yearly' ? '매년 결제' : '매달 결제', usageLabel[item.usage] || '', active ? '' : '해지 표시됨'].filter(Boolean).join(' · ');
   const trial = left === null ? '' : `<div class="notice-box detail-notice">${left >= 0 ? `무료 체험이 ${left === 0 ? '오늘' : `${left}일 뒤(${dayLabel(fromKey(item.trialEnd))})`} 끝나요.` : `무료 체험이 ${dayLabel(fromKey(item.trialEnd))}에 끝났어요.`}</div>`;
   utilityOpen(`${brand(item, 'small')}<span>${esc(item.name)}</span>`, `<div class="detail-meta"><p class="dialog-intro">${esc(meta)}</p><button type="button" class="button detail-edit" data-action="edit" data-id="${esc(item.id)}">${icon('edit')} 수정</button></div>
     <div class="detail-grid"><div><span>결제 금액</span><strong>${money(item.amount)}</strong><small>${item.cycle === 'yearly' ? '1년마다' : '매달'}</small></div><div><span>다음 결제일</span><strong>${active ? dayLabel(next) : '-'}</strong><small>${active ? due(next) : '결제 중단'}</small></div><div><span>월 환산</span><strong>${money(monthly)}</strong><small>1년 ${money(monthly * 12)}</small></div><div><span>${item.shared ? `${item.shared}명이 함께 써요` : '혼자 써요'}</span><strong>${money(perPerson(item))}</strong><small>1인 월 부담</small></div></div>${trial}${active ? cancelSection(item) : '<p class="cancel-note">모아에 해지로 표시된 구독이에요.</p>'}
@@ -245,7 +253,7 @@ function openDialog(item) {
   utility.close(); form.reset(); editingId = item?.id || null; $('#dialogTitle').textContent = item ? '구독 수정' : '새로운 구독 추가';
   $('#deleteSubscription').hidden = !item; $('#formError').textContent = '';
   for (const key of ['name', 'plan', 'category', 'amount', 'cycle', 'nextDate']) form.elements[key].value = item?.[key] || ({ category: '엔터테인먼트', cycle: 'monthly', nextDate: offsetDate(1) })[key] || '';
-  form.elements.shared.value = item?.shared || ''; form.elements.trialEnd.value = item?.trialEnd || '';
+  form.elements.shared.value = item?.shared || ''; form.elements.usage.value = item?.usage || ''; form.elements.trialEnd.value = item?.trialEnd || '';
   $('#servicePresets').innerHTML = item ? `<button type="button" class="status-control" data-action="toggle" data-id="${esc(item.id)}"><i class="status-dot"></i>${item.status === 'active' ? '이용 중 · 해지 상태로 변경' : '해지 표시 · 이용 중으로 변경'}</button>` : services.slice(0, 4).map(service => `<button type="button" data-action="preset" data-name="${esc(service.name)}">${brand(service, 'tiny')} ${esc(service.name.replace(' 프리미엄', ''))}</button>`).join('');
   dialog.showModal(); form.elements.name.focus();
 }
@@ -297,7 +305,7 @@ document.addEventListener('click', async event => {
   if (action === 'preset') { const service = services.find(item => item.name === button.dataset.name); form.elements.name.value = service.name; form.elements.category.value = service.category; form.elements.amount.focus(); }
   if (action === 'toggle') {
     const item = items.find(item => item.id === button.dataset.id); if (!item) return;
-    if (item.status === 'active' && !confirm(`${item.name}을(를) 해지한 것으로 기록할까요? 실제 서비스 해지는 별도로 진행해 주세요.`)) return;
+    if (item.status === 'active' && !confirm(`${item.name} 해지를 마쳤나요? 모아에 해지로 기록할게요. 실제 해지는 해당 서비스에서 완료돼야 해요.`)) return;
     if (save(items.map(entry => entry.id === item.id ? { ...entry, status: entry.status === 'active' ? 'canceled' : 'active' } : entry))) { dialog.close(); utility.close(); render(); notify('이용 상태를 변경했어요.'); }
   }
   if (action === 'filter') { filter = button.dataset.filter; render(); }
@@ -326,7 +334,7 @@ view.addEventListener('change', event => { if (event.target.id === 'sortSelect')
 form.addEventListener('submit', event => {
   event.preventDefault(); if (!form.reportValidity()) return; const previous = items.find(item => item.id === editingId);
   const amount = Number(form.elements.amount.value), cycle = form.elements.cycle.value, priceHistory = previous ? [...(previous.priceHistory || []), ...(previous.amount !== amount || previous.cycle !== cycle ? [{ amount: previous.amount, cycle: previous.cycle, date: dateKey(today()) }] : [])] : [];
-  const item = { id: previous?.id || crypto.randomUUID(), name: form.elements.name.value.trim(), plan: form.elements.plan.value.trim(), category: form.elements.category.value, amount, cycle: form.elements.cycle.value, nextDate: form.elements.nextDate.value, status: previous?.status || 'active', ...cleanExtras({ usageStats: previous?.usageStats, shared: Number(form.elements.shared.value), trialEnd: form.elements.trialEnd.value, priceHistory }) };
+  const item = { id: previous?.id || crypto.randomUUID(), name: form.elements.name.value.trim(), plan: form.elements.plan.value.trim(), category: form.elements.category.value, amount, cycle: form.elements.cycle.value, nextDate: form.elements.nextDate.value, status: previous?.status || 'active', ...cleanExtras({ usageStats: previous?.usageStats, usage: form.elements.usage.value, shared: Number(form.elements.shared.value), trialEnd: form.elements.trialEnd.value, priceHistory }) };
   if (!validItem(item)) { $('#formError').textContent = '이름, 금액과 결제일을 다시 확인해 주세요.'; return; }
   const next = previous ? items.map(entry => entry.id === previous.id ? item : entry) : [...(demo ? storedItems : items), item];
   if (!save(next, !previous)) { $('#formError').textContent = '입력한 내용은 아직 저장되지 않았어요. 저장 공간을 확인해 주세요.'; return; }

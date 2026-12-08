@@ -907,3 +907,18 @@ button.service-main:focus-visible,.ranking-name:focus-visible,.alert-row:focus-v
 @media(max-width:380px){.ranking-list .ranking-item{grid-template-columns:12px 28px minmax(0,1fr);gap:8px}.ranking-list .service-icon{width:28px;height:28px}.ranking-list .ranking-line{gap:8px}.ranking-list .ranking-line strong,.ranking-list .ranking-amount{font-size:13px}}
 
 @media(max-width:760px){.topbar .breadcrumb>span,.topbar .breadcrumb>svg,.topbar #breadcrumbTitle{display:none}.topbar-logo{flex:none;margin-right:0}}
+
+/* 잘 안 쓰는 구독 · 바로 해지 (2026-12-08) */
+.unused-panel{border:1.5px solid #f3c7c0;background:#fffaf9;margin-bottom:18px}
+.unused-panel .panel-title p strong{color:#d23f2f;font-weight:700}
+.unused-list{display:flex;flex-direction:column;padding:0 23px}
+.unused-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #f1dcd8}
+.unused-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.unused-info strong{display:flex;align-items:center;gap:8px;font-weight:650}
+.unused-info span{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.usage-tag{font-size:11px !important;font-weight:700;color:#c0392b !important;background:#fde8e5;border-radius:999px;padding:2px 8px}
+.unused-actions{display:flex;align-items:center;gap:12px}
+.unused-cancel{background:#e2483a !important;border-color:#e2483a !important;min-height:36px;padding:7px 13px;font-size:13px}
+.unused-cancel svg{width:14px;height:14px}
+.unused-note{color:var(--muted);font-size:12px;padding:12px 23px 18px;border-top:1px solid #f1dcd8;margin:0 0 0}
+@media(max-width:560px){.unused-list{padding:0 17px}.unused-row{grid-template-columns:auto minmax(0,1fr)}.unused-actions{grid-column:1 / -1;justify-content:space-between}.unused-note{padding:12px 17px 16px}}

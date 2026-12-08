@@ -1,4 +1,4 @@
-const CACHE = 'moa-static-v70';
+const CACHE = 'moa-static-v71';
 const FILES = ['./', './index.html', './style.css', './table-overrides.css?v=39', './app.js?v=20261108t', './logic.js?v=20261108m', './icon.svg', './icon-192.png', './icon-512.png', './manifest.webmanifest', './brands/netflix.svg', './brands/youtube.svg', './brands/google.svg', './brands/kakao.svg', './brands/kakaotalk.svg', './brands/tving.svg', './brands/coupang.svg', './brands/netflix.png', './brands/youtube.png', './brands/tving.png', './brands/melon.png'];
 
 self.addEventListener('install', (event) => {

@@ -62,7 +62,8 @@
       <label class="form-field"><span>결제 금액 (원) <em>*</em></span><input name="amount" type="number" min="1" max="999999999" step="1" required placeholder="0" inputmode="numeric" /></label>
       <label class="form-field"><span>결제 주기</span><select name="cycle"><option value="monthly">매월</option><option value="yearly">매년</option></select></label>
       <label class="form-field full"><span>다음 결제일 <em>*</em></span><input name="nextDate" type="date" min="2000-01-01" max="2200-12-31" required /></label>
-      <p class="form-divider full">선택 항목 · 1인 부담과 무료 체험 종료일을 확인해요</p>
+      <p class="form-divider full">선택 항목 · 사용 빈도, 1인 부담, 무료 체험 종료일</p>
+      <label class="form-field"><span>사용 빈도</span><select name="usage"><option value="">선택 안 함</option><option value="often">자주 씀</option><option value="sometimes">가끔 씀</option><option value="rarely">거의 안 씀</option></select></label>
       <label class="form-field"><span>함께 쓰는 인원</span><input name="shared" type="number" min="1" max="20" step="1" placeholder="1명" inputmode="numeric" /></label>
       <label class="form-field"><span>무료 체험 종료일</span><input name="trialEnd" type="date" min="2000-01-01" max="2200-12-31" /></label>
     </div><p class="form-note">실제 청구 금액과 결제일은 서비스에서 확인해 주세요.</p><p id="formError" class="form-error" role="alert"></p>
