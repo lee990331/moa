@@ -23,7 +23,7 @@ const cancelGuides = [
   { keys: ['쿠팡', 'coupang', '와우'], home: 'https://www.coupang.com/', steps: '마이쿠팡 → 설정 → 와우 멤버십 → 해지하기 → 해지 신청 완료하기', app: true },
   { keys: ['배민', '배달의민족', 'baemin'], steps: '배달의민족 앱 → 마이배민 → 배민클럽 → 아래 해지하기 → 사유 선택 → 배민클럽 해지하기', app: true },
   { keys: ['티빙', 'tving'], home: 'https://www.tving.com/', steps: '로그인 → MY → 이용권/캐시 내역 → 변경/해지 → 정기결제 해지', app: true },
-  { keys: ['멜론', 'melon'], home: 'https://www.melon.com/', steps: '내정보 → 이용권/쿠폰/캐시 → 멜론이용권 → 이용권 해지 신청', app: true },
+  { keys: ['멜론', 'melon'], home: 'https://accounts.melon.com/myinfo/main', steps: '내정보 → 이용권/쿠폰/캐시 → 멜론이용권 → 이용권 해지 신청', app: true },
   { keys: ['웨이브', 'wavve'], home: 'https://www.wavve.com/', steps: '로그인 → 마이페이지 → 이용권 관리 → 해지', app: true },
 ];
 const storeLinks = { apple: 'https://apps.apple.com/account/subscriptions', google: 'https://play.google.com/store/account/subscriptions' };
